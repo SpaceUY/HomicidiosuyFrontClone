@@ -73,10 +73,11 @@ export function useCurrentHomicides() {
   })
 }
 
-export function useHistoricalHomicides(year: number) {
+export function useHistoricalHomicides(year: number | null) {
   return useQuery({
     queryKey: ['homicides', 'historical', year],
-    queryFn: () => getHistoricalHomicides(year),
+    queryFn: () => getHistoricalHomicides(year!),
+    enabled: year != null && year > 0,
     select: (data) => ({
       cases: data.incidents.map(toHomicideCase),
       trendData: deriveTrendData(data.incidents),

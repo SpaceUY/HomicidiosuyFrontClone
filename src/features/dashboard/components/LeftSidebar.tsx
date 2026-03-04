@@ -2,6 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { ScrollArea } from '@/components/ui/scroll-area'
+import { useShallow } from 'zustand/react/shallow'
 import { useDashboardStore } from '@/common/store/dashboardStore'
 import { useCurrentHomicides, useHistoricalHomicides } from '../hooks/useHomicidesQueries'
 import type { YearFilter } from '../types'
@@ -38,7 +39,7 @@ function TrendChart({ data }: { data: { month: string; count: number }[] }) {
   const areaPoints = `${padding},${height - padding} ${points} ${width - padding},${height - padding}`
 
   return (
-    <svg viewBox={`0 0 ${width} ${height}`} className="w-full">
+    <svg viewBox={`0 0 ${width} ${height}`} className="w-full" role="img" aria-label="Gráfico de tendencia de casos de los últimos 6 meses">
       <defs>
         <linearGradient id="trendGradient" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="rgb(239 68 68)" stopOpacity={0.3} />
@@ -73,16 +74,21 @@ function TrendChart({ data }: { data: { month: string; count: number }[] }) {
 }
 
 export function LeftSidebar() {
-  const selectedYear = useDashboardStore((s) => s.selectedYear)
-  const setSelectedYear = useDashboardStore((s) => s.setSelectedYear)
-  const toggleTheme = useDashboardStore((s) => s.toggleTheme)
-  const theme = useDashboardStore((s) => s.theme)
-  const selectedCaseId = useDashboardStore((s) => s.selectedCaseId)
-  const setSelectedCaseId = useDashboardStore((s) => s.setSelectedCaseId)
+  const { selectedYear, setSelectedYear, toggleTheme, theme, selectedCaseId, setSelectedCaseId } =
+    useDashboardStore(
+      useShallow((s) => ({
+        selectedYear: s.selectedYear,
+        setSelectedYear: s.setSelectedYear,
+        toggleTheme: s.toggleTheme,
+        theme: s.theme,
+        selectedCaseId: s.selectedCaseId,
+        setSelectedCaseId: s.setSelectedCaseId,
+      })),
+    )
 
   const currentQuery = useCurrentHomicides()
   const yearNum = selectedYear !== 'all' ? Number(selectedYear) : null
-  const historicalQuery = useHistoricalHomicides(yearNum ?? 0)
+  const historicalQuery = useHistoricalHomicides(yearNum)
 
   const isLoading = selectedYear === 'all' ? currentQuery.isLoading : historicalQuery.isLoading
   const isError = selectedYear === 'all' ? currentQuery.isError : historicalQuery.isError
@@ -102,8 +108,8 @@ export function LeftSidebar() {
     <div className="flex h-full flex-col gap-4 p-4">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-lg font-bold tracking-tight">HomicidiosUY</h1>
-          <p className="text-xs text-muted-foreground">Estadisticas en tiempo real</p>
+          <h2 className="text-lg font-bold tracking-tight">HomicidiosUY</h2>
+          <p className="text-xs text-muted-foreground">Estadísticas en tiempo real</p>
         </div>
         <Button
           variant="outline"
@@ -135,7 +141,7 @@ export function LeftSidebar() {
 
       <Card>
         <CardHeader className="pb-2">
-          <CardTitle className="text-sm font-medium">Ultimos Casos</CardTitle>
+          <CardTitle className="text-sm font-medium">Últimos Casos</CardTitle>
         </CardHeader>
         <CardContent className="p-0">
           <ScrollArea className="h-48 px-4 pb-4">

@@ -10,13 +10,13 @@ const STATUS_COLORS: Record<string, string> = {
   Femicidio: '#a855f7',
 }
 
-export function MapSection() {
+export default function MapSection() {
   const selectedYear = useDashboardStore((s) => s.selectedYear)
   const selectedCaseId = useDashboardStore((s) => s.selectedCaseId)
   const setSelectedCaseId = useDashboardStore((s) => s.setSelectedCaseId)
 
   const currentQuery = useCurrentHomicides()
-  const yearNum = selectedYear !== 'all' ? Number(selectedYear) : 0
+  const yearNum = selectedYear !== 'all' ? Number(selectedYear) : null
   const historicalQuery = useHistoricalHomicides(yearNum)
 
   const cases = selectedYear === 'all'
@@ -27,6 +27,7 @@ export function MapSection() {
 
   return (
     <section className="relative flex h-full w-full items-center justify-center p-2">
+      <h1 className="sr-only">HomicidiosUY - Mapa de incidentes</h1>
       {isLoading && (
         <div className="absolute inset-0 z-[1000] flex items-center justify-center bg-background/50">
           <p className="text-sm text-muted-foreground">Cargando mapa...</p>
