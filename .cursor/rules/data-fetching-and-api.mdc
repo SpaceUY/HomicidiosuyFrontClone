@@ -1,0 +1,40 @@
+---
+description: Estándares de data fetching, React Query/RTK Query y Axios
+globs: src/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Data fetching y manejo de API
+
+- **Librerías preferidas**
+  - Usar **React Query (@tanstack/react-query)** como solución principal de fetching/caching.
+  - Usar **RTK Query** solo cuando ya se use Redux Toolkit y tenga sentido centralizar server state ahí.
+  - Usar **Axios** como cliente HTTP por defecto (con interceptores) y `fetch` solo para casos muy simples.
+
+- **React Query**
+  - Definir un `QueryClient` global con `staleTime` razonable (p.ej. 5 minutos).
+  - Usar `queryKey` descriptivos y consistentes.
+  - Usar `useQuery` para GET y `useMutation` para operaciones de escritura.
+  - Invalidation vía `queryClient.invalidateQueries` luego de mutaciones relevantes.
+  - Cuando tenga sentido, aplicar **optimistic updates** y rollback en `onError`.
+
+- **RTK Query**
+  - Solo usar dentro del ecosistema Redux Toolkit.
+  - Definir `tagTypes` y usar `providesTags`/`invalidatesTags` para invalidación automática.
+  - Mantener la configuración de `createApi` en un lugar centralizado.
+
+- **Axios**
+  - Crear un **instancia única** (`api`) con `baseURL` desde `import.meta.env`/env vars.
+  - Configurar interceptor de request para añadir tokens (`Authorization: Bearer ...`).
+  - Configurar interceptor de response para manejar 401/403 globalmente (redirección a `/login`, mensajes de acceso denegado, etc.).
+  - No duplicar configuración de Axios en cada archivo; reutilizar la instancia.
+
+- **Criterios de elección**
+  - **React Query** → muchas lecturas GET, cache, revalidación automática.
+  - **RTK Query** → proyecto con Redux y necesidad de integrar server state en el store.
+  - **Fetch nativo** → micro‑casos donde no se quiera añadir dependencia extra.
+  - **Axios** → manejo robusto de errores, interceptores y JSON por defecto.
+
+- **Errores y estados**
+  - Siempre manejar explícitamente `isLoading`, `isError` y vacíos (empty states).
+  - Evitar lógica compleja en JSX: extraer a helpers o hooks.

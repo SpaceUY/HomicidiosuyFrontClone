@@ -1,0 +1,36 @@
+---
+description: Documentar en detalle todas las features nuevas en un archivo .md común
+alwaysApply: true
+---
+
+# Documentación obligatoria de nuevas features
+
+- **Obligatorio**
+  - Toda feature nueva o cambio grande debe documentarse en un archivo `.md` compartido (por ejemplo `docs/features.md` o `docs/release-notes.md`).
+  - No se considera “terminada” una feature sin su entrada de documentación.
+
+- **Ubicación**
+  - Mantener un único archivo central de documentación de features en `docs/features.md` (o la ruta que el proyecto defina).
+  - Si se necesita, se pueden enlazar otros documentos más específicos desde ahí.
+
+- **Contenido mínimo por feature**
+  - **Título de la feature**.
+  - **Contexto y objetivo** (por qué se hizo, problema que resuelve).
+  - **Alcance funcional** (qué puede hacer el usuario, escenarios principales).
+  - **Impacto técnico**:
+    - Nuevos endpoints / cambios en API.
+    - Cambios en modelos de datos / estado global.
+    - Dependencias nuevas o removidas.
+  - **UI/UX**:
+    - Pantallas afectadas (views/rutas).
+    - Componentes principales involucrados.
+  - **Rollout y riesgos**:
+    - Flags, migraciones, backwards compatibility.
+  - **Testing**:
+    - Casos de prueba clave (unitarios, e2e, manuales).
+    - Riesgos conocidos o limitaciones.
+
+- **Buenas prácticas**
+  - Usar un formato consistente (sección por feature con fecha y autor).
+  - Actualizar la sección correspondiente cuando una feature se modifique de forma relevante.
+  - Referenciar el nombre del módulo y los archivos principales para facilitar la navegación.

@@ -1,0 +1,34 @@
+---
+description: Estilo de código, SOLID y buenas prácticas generales
+globs: src/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Estilo de código y SOLID
+
+- **Principios generales**
+  - Aplicar **SRP**: cada componente/hook/función debe tener una responsabilidad clara.
+  - Evitar mezclar lógica de negocio, manipulación de UI y side effects en la misma función.
+  - Preferir componentes funcionales con hooks en lugar de clases.
+
+- **Nombres descriptivos**
+  - Usar nombres de variables y funciones claros: `isLoading`, `userList`, `handleSubmit`, `modalRef`, etc.
+  - Evitar abreviaturas crípticas y nombres genéricos como `data`, `info`, `handle`.
+
+- **Estado y actualizaciones**
+  - Cuando el nuevo estado dependa del anterior, usar la forma `setState(prev => ...)`.
+  - No mutar el estado directamente; siempre crear nuevas referencias.
+
+- **DRY (Don't Repeat Yourself)**
+  - Si detectas lógica repetida entre componentes:
+    - Extraer a **custom hook** (`useXyz`), componente reutilizable o util.
+  - No duplicar código de fetching, parseo o validación; centralizarlo en helpers/hook compartidos.
+
+- **Composición de componentes**
+  - Preferir composición sobre prop drilling:
+    - Un contenedor (p.ej. `UserProfile`) debe recibir `children` siempre que sea posible.
+  - No acoplar botones u otros elementos genéricos dentro de componentes muy específicos si pueden ser reutilizados externamente.
+
+- **Documentación ligera**
+  - Usar comentarios JSDoc/TS para componentes complejos o reutilizables (descripción, props, ejemplo).
+  - Evitar comentarios obvios que solo repitan lo que ya se lee en el código.

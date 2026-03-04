@@ -1,0 +1,44 @@
+---
+description: Testing frontend, performance y checks de CI
+globs: src/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Testing, performance y pipeline
+
+- **Testing**
+  - Usar **Vitest** como test runner en proyectos Vite.
+  - Usar **React Testing Library** para tests de componentes (enfocados en comportamiento de usuario, no en detalles de implementación).
+  - Mantener tests cercanos al código (`Component.test.tsx` junto al componente).
+  - Cobertura mínima deseada: ~80–85% (líneas, funciones, branches, statements), especialmente en helpers y lógica crítica.
+
+- **Configuración básica Vitest**
+  - `environment: "jsdom"` para tests de React.
+  - Archivo de setup (`src/tests/setup.ts|js`) para registrar `@testing-library/jest-dom/vitest` y cleanup global.
+
+- **Estrategia de tests**
+  - Testear:
+    - Render básico y estados principales (loading, success, error).
+    - Comportamientos clave de usuario (clicks, inputs, navegación).
+    - Hooks con `renderHook` cuando encapsulen lógica relevante.
+  - No testear:
+    - Detalles internos que cambian a menudo (clases exactas de Tailwind, implementación interna de hooks de terceros).
+
+- **Performance**
+  - Evitar renders innecesarios: usar `React.memo`, `useMemo`, `useCallback` cuando haya lógica pesada o listas grandes.
+  - Virtualizar listas largas cuando sea posible.
+  - Lazy‑load de assets y secciones no críticas.
+  - Usar CDN y formatos de imagen optimizados (`srcSet`, `sizes`, `loading="lazy"`).
+
+- **Pipeline y calidad**
+  - En CI se deben ejecutar:
+    - Tests con Vitest (cobertura mínima objetivo ≥ 80%).
+    - ESLint con preset de TypeScript/React.
+    - Compilación TypeScript en modo estricto.
+    - Chequeo de tamaño de bundle (meta: ≤ 150kb gzip para la app principal).
+    - Lighthouse CI con:
+      - Performance ≥ 90
+      - Accesibilidad ≥ 95
+      - Best Practices ≥ 95
+      - SEO ≥ 90
+  - Realizar auditorías de dependencias periódicamente (`pnpm audit` u otro comando equivalente).

@@ -1,0 +1,34 @@
+---
+description: Arquitectura modular y estructura de carpetas para React/TypeScript
+alwaysApply: true
+---
+
+# Arquitectura y estructura de carpetas
+
+- **Arquitectura modular**
+  - Usar una estructura por módulos/feature dentro de `src/modules`.
+  - Cada módulo puede funcionar casi como una mini‑app: `components/`, `views/`, `hooks/`, `routes/`, `store/`, `types/`, `helpers/`.
+  - Cuando un componente o helper se usa en más de un módulo, moverlo a `src/common`.
+
+- **Estructura base recomendada**
+  - `src/assets/` → `images/`, `styles/`, y otros estáticos compartidos.
+  - `src/common/`
+    - `components/` → UI reutilizable entre módulos.
+    - `views/` → vistas/páginas compartidas (si aplica).
+    - `hooks/`, `helpers/`, `types/`, `layouts/`, `routes/`, `store/`.
+  - `src/modules/<modulo>/`
+    - `components/`, `views/`, `hooks/`, `helpers/`, `types/`, `routes/`, `store/`.
+  - `src/services/` → lógica de acceso a API si no está fuertemente ligada a un módulo.
+  - `src/routes/` → configuración de rutas de alto nivel.
+  - `src/store/` → store global (Redux/Zustand) si aplica.
+
+- **Vistas y componentes**
+  - `views/` contiene componentes de página enlazados a rutas.
+  - `components/` contiene piezas reutilizables; dividir por feature y componentes compartidos.
+  - Mantener un componente con **una sola responsabilidad** y evitar archivos > 300 líneas (extraer subcomponentes o hooks).
+
+- **Assets**
+  - Colocar imágenes, fuentes y estilos globales en `src/assets/`.
+  - Evitar assets duplicados dentro de módulos si se pueden compartir desde `src/assets/` o `src/common`.---
+alwaysApply: true
+---

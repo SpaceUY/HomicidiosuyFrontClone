@@ -1,0 +1,37 @@
+---
+globs: src/**/*.{ts,tsx}
+alwaysApply: false
+---
+# Estado, formularios, tipos y fechas
+
+- **TypeScript y tipos**
+  - Usar TypeScript en todos los componentes nuevos.
+  - Evitar `any`; configurar `noImplicitAny` en `tsconfig.json`.
+  - Definir interfaces/tipos cerca del componente/hook donde se usan, salvo que se compartan entre features.
+
+- **Manejo de estado**
+  - Preferir **Zustand** para estado global.
+  - Usar **React Context** solo para estados acotados dentro de una feature.
+  - Evitar prop drilling profundo: usar composición de componentes o context si el estado cruza muchos niveles.
+  - Mantener estado de formularios y UI lo más local posible al componente que lo consume.
+
+- **Redux**
+  - Si se usa Redux:
+    - Mantener reducers por entidad de backend + reducers por feature para UI state.
+    - Aprovechar redux-devtools para debugging.
+    - Ser consciente del boilerplate; si la app es simple, considerar alternativas.
+
+- **Componentes controlados por props**
+  - Los componentes reutilizables deben recibir estado y setters vía props (controlados).
+  - Esto mejora la reutilización y compatibilidad con gestores de estado global y librerías de forms.
+  - Evitar props drilling excesivo: si es necesario, elevar a contexto o reestructurar composición.
+
+- **Formularios**
+  - Para formularios complejos: preferir **Formik** o **React Hook Form**.
+  - Elegir **React Hook Form** cuando el rendimiento y el tamaño de bundle sean críticos.
+  - Validación y mensajes de error deben ser claros y visibles; evitar validaciones silenciosas.
+
+- **Fechas**
+  - Usar **date-fns** como librería estándar para manejo de fechas.
+  - Importar solo las funciones necesarias para mantener el bundle liviano.
+  - Aprovechar su API inmutable para evitar mutaciones inesperadas.
