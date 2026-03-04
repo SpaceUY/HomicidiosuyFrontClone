@@ -1,7 +1,7 @@
 import 'leaflet/dist/leaflet.css'
 import { MapContainer, TileLayer, CircleMarker, Tooltip } from 'react-leaflet'
 import { useDashboardStore } from '@/common/store/dashboardStore'
-import { cases } from '../data/cases'
+import { useCurrentHomicides, useHistoricalHomicides } from '../hooks/useHomicidesQueries'
 
 const STATUS_COLORS: Record<string, string> = {
   Homicidio: '#ef4444',
@@ -15,13 +15,23 @@ export function MapSection() {
   const selectedCaseId = useDashboardStore((s) => s.selectedCaseId)
   const setSelectedCaseId = useDashboardStore((s) => s.setSelectedCaseId)
 
-  const filteredCases = cases.filter((c) => {
-    if (selectedYear === 'all') return true
-    return c.date.startsWith(selectedYear)
-  })
+  const currentQuery = useCurrentHomicides()
+  const yearNum = selectedYear !== 'all' ? Number(selectedYear) : 0
+  const historicalQuery = useHistoricalHomicides(yearNum)
+
+  const cases = selectedYear === 'all'
+    ? (currentQuery.data?.cases ?? [])
+    : (historicalQuery.data?.cases ?? [])
+
+  const isLoading = selectedYear === 'all' ? currentQuery.isLoading : historicalQuery.isLoading
 
   return (
     <section className="relative flex h-full w-full items-center justify-center p-2">
+      {isLoading && (
+        <div className="absolute inset-0 z-[1000] flex items-center justify-center bg-background/50">
+          <p className="text-sm text-muted-foreground">Cargando mapa...</p>
+        </div>
+      )}
       <MapContainer
         center={[-33.0, -56.0]}
         zoom={7}
@@ -32,7 +42,7 @@ export function MapSection() {
           attribution='&copy; <a href="https://carto.com/">CARTO</a>'
           url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
         />
-        {filteredCases.map((c) => (
+        {cases.map((c) => (
           <CircleMarker
             key={c.id}
             center={c.coordinates}
