@@ -94,11 +94,11 @@ Standardize the project workflow to maximize efficiency and quality while minimi
 - **Rule for the agent (Architecture)**:
   - When creating a new plan for this project, it must:
     - Assign a new `NNN` prefix greater than existing ones.
-    - Name the file following the pattern `NNN_<slug>.plan.md` inside `.cursor/plans/`.
+    - Name the file following the pattern `NNN_<slug>.md` inside `.cursor/plans/`.
 - **Integration with automatic implementation skills**:
   - Claude skills can:
     - List files in `.cursor/plans/`.
-    - Filter those matching `^\d+_.*\.plan\.md$`.
+    - Filter those matching `^\d+_.*\.md$`.
     - Sort by the numeric prefix `NNN` and select the highest as the **current plan**.
     - Execute Phase 2 (Implementation) with a standard instruction, for example:  
       _"Implement what is defined in `.cursor/plans/NNN_<slug>.md` following the flow in `development-flow.mdc` (Phases 2–5)"_.
