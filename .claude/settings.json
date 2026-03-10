@@ -1,0 +1,157 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".claude/hooks/firewall.sh"
+          },
+          {
+            "type": "command",
+            "command": ".claude/hooks/compact.sh"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".claude/hooks/post-lint.sh"
+          }
+        ]
+      }
+    ]
+  },
+  "skills": {
+    "accessibility": {
+      "description": "Audit and improve web accessibility following WCAG 2.1 guidelines",
+      "path": ".claude/skills/accessibility/SKILL.md",
+      "triggers": [
+        "improve accessibility",
+        "a11y audit",
+        "WCAG compliance",
+        "screen reader support",
+        "keyboard navigation",
+        "make accessible"
+      ]
+    },
+    "best-practices": {
+      "description": "Apply modern web development best practices for security, compatibility, and code quality",
+      "path": ".claude/skills/best-practices/SKILL.md",
+      "triggers": [
+        "apply best practices",
+        "security audit",
+        "modernize code",
+        "code quality review",
+        "check for vulnerabilities"
+      ]
+    },
+    "core-web-vitals": {
+      "description": "Optimize Core Web Vitals (LCP, INP, CLS) for better page experience and search ranking",
+      "path": ".claude/skills/core-web-vitals/SKILL.md",
+      "triggers": [
+        "improve Core Web Vitals",
+        "fix LCP",
+        "reduce CLS",
+        "optimize INP",
+        "page experience optimization",
+        "fix layout shifts"
+      ]
+    },
+    "feature-documentation": {
+      "description": "Enforce and write feature documentation in a shared docs file",
+      "path": ".claude/skills/feature-documentation/SKILL.md",
+      "triggers": [
+        "docs",
+        "documentar feature",
+        "release notes",
+        "features.md",
+        "document new functionality",
+        "create docs",
+        "write documentation"
+      ]
+    },
+    "implement-latest-plan": {
+      "description": "Find the most recent numbered plan in .cursor/plans and instruct the coding agent to implement it",
+      "path": ".claude/skills/implement-latest-plan/SKILL.MD",
+      "triggers": [
+        "implement latest plan",
+        "implement plan",
+        "run plan",
+        "execute plan"
+      ]
+    },
+    "performance": {
+      "description": "Optimize web performance for faster loading and better user experience",
+      "path": ".claude/skills/performance/SKILL.md",
+      "triggers": [
+        "speed up my site",
+        "optimize performance",
+        "reduce load time",
+        "fix slow loading",
+        "improve page speed",
+        "performance audit"
+      ]
+    },
+    "seo": {
+      "description": "Optimize for search engine visibility and ranking",
+      "path": ".claude/skills/seo/SKILL.md",
+      "triggers": [
+        "improve SEO",
+        "optimize for search",
+        "fix meta tags",
+        "add structured data",
+        "sitemap optimization",
+        "search engine optimization"
+      ]
+    },
+    "validate-implementation": {
+      "description": "Validate implemented frontend code against a plan's acceptance criteria and coding standards",
+      "path": ".claude/skills/validate-implementation/SKILL.md",
+      "triggers": [
+        "/validate",
+        "validate implementation",
+        "check against acceptance criteria",
+        "review completed feature",
+        "review PR"
+      ]
+    },
+    "web-quality-audit": {
+      "description": "Comprehensive web quality audit covering performance, accessibility, SEO, and best practices",
+      "path": ".claude/skills/web-quality-audit/SKILL.md",
+      "triggers": [
+        "audit my site",
+        "review web quality",
+        "run lighthouse audit",
+        "check page quality",
+        "optimize my website"
+      ]
+    }
+  },
+  "agents": {
+    "accessibility-tester": {
+      "description": "Use this agent when you need comprehensive accessibility testing, WCAG compliance verification, or assessment of assistive technology support.",
+      "path": ".claude/agents/accessibility-tester.md"
+    },
+    "frontend-developer": {
+      "description": "Use when building complete frontend applications across React, Vue, and Angular frameworks requiring multi-framework expertise and full-stack integration.",
+      "path": ".claude/agents/frontend-developer.md"
+    },
+    "typescript-pro": {
+      "description": "Use when implementing TypeScript code requiring advanced type system patterns, complex generics, type-level programming, or end-to-end type safety across full-stack applications.",
+      "path": ".claude/agents/typescript-pro.md"
+    },
+    "ui-designer": {
+      "description": "Use this agent when designing visual interfaces, creating design systems, building component libraries, or refining user-facing aesthetics requiring expert visual design, interaction patterns, and accessibility considerations.",
+      "path": ".claude/agents/ui-designer.md"
+    }
+  },
+  "enabledPlugins": {
+    "impeccable@impeccable": true
+  }
+}

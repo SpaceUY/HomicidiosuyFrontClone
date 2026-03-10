@@ -1,0 +1,40 @@
+---
+description: Standards for data fetching, React Query/RTK Query and Axios
+globs: src/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Data fetching and API handling
+
+- **Preferred libraries**
+  - Use **React Query (@tanstack/react-query)** as the main solution for fetching/caching.
+  - Use **RTK Query** only when Redux Toolkit is already in use and it makes sense to centralize server state there.
+  - Use **Axios** as the default HTTP client (with interceptors) and `fetch` only for very simple cases.
+
+- **React Query**
+  - Define a global `QueryClient` with a reasonable `staleTime` (e.g. 5 minutes).
+  - Use descriptive and consistent `queryKey`s.
+  - Use `useQuery` for GET and `useMutation` for write operations.
+  - Invalidate via `queryClient.invalidateQueries` after relevant mutations.
+  - When it makes sense, apply **optimistic updates** and rollback in `onError`.
+
+- **RTK Query**
+  - Use only within the Redux Toolkit ecosystem.
+  - Define `tagTypes` and use `providesTags`/`invalidatesTags` for automatic invalidation.
+  - Keep `createApi` configuration in a centralized place.
+
+- **Axios**
+  - Create a **single instance** (`api`) with `baseURL` from `import.meta.env`/env vars.
+  - Configure a request interceptor to add tokens (`Authorization: Bearer ...`).
+  - Configure a response interceptor to handle 401/403 globally (redirect to `/login`, access denied messages, etc.).
+  - Do not duplicate Axios configuration in every file; reuse the instance.
+
+- **Choice criteria**
+  - **React Query** → many GET reads, cache, automatic revalidation.
+  - **RTK Query** → project with Redux and a need to integrate server state into the store.
+  - **Native fetch** → micro-cases where you do not want to add an extra dependency.
+  - **Axios** → robust error handling, interceptors and JSON by default.
+
+- **Errors and states**
+  - Always handle `isLoading`, `isError` and empty states explicitly.
+  - Avoid complex logic directly in JSX: extract to helpers or hooks.

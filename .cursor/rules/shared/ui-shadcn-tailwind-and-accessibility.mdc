@@ -1,0 +1,31 @@
+---
+description: UI standards with ShadCN/UI, Tailwind and accessibility
+globs: src/**/*.{ts,tsx,jsx,tsx}
+alwaysApply: false
+---
+
+# UI, ShadCN/UI and styles
+
+- **Standard visual stack**
+  - Use **ShadCN/UI** as the base component library in React projects.
+  - Use **Tailwind CSS** for layout and custom styles.
+  - Customize ShadCN/UI components to align with the project visual identity (colors, spacing, typography).
+
+- **Design components**
+  - Optionally use a `design/` folder for purely visual components (no logic).
+  - Compose these design components inside `components/` for more complex pieces.
+
+- **Best practices with Tailwind**
+  - Focus on mobile‑first (`sm`, `md`, `lg`, `xl`).
+  - Keep classes readable; if a class expression repeats, extract to a component or helper.
+  - Use components such as `Card`, `SkeletonLoader`, etc., with reusable Tailwind classes.
+
+- **Accessibility**
+  - All interactive elements must be keyboard navigable.
+  - Provide `aria-label` on icon buttons and controls without text.
+  - Respect minimum contrast ratio 4.5:1 and use semantic HTML.
+  - Handle loading and error states with `aria-live` regions when appropriate.
+
+- **Typography**
+  - Standardize fonts, sizes and heading hierarchy.
+  - Do not create ad‑hoc variants per component; reuse globally defined typography styles.

@@ -1,0 +1,104 @@
+# High-Performance Development Cycle (MANDATORY)
+
+---
+globs: .cursor/plans/**/*.md
+description: High-performance development flow (plan → code → review → polish → validate)
+alwaysApply: true
+---
+
+## Goal
+
+Standardize the project workflow to maximize efficiency and quality while minimizing token usage.  
+**Every relevant development task (features, refactors, medium/large bugs) MUST follow this flow.**
+
+## Flow phases
+
+### 1. Architecture (Cursor – Plan Mode)
+
+- **Tool**: Cursor Plan Mode.
+- **Mandatory**:
+  - Investigate the codebase and define the implementation strategy BEFORE writing code.
+  - Save the result in a plan inside `.cursor/plans/` (for example `task.md` or one specific per feature).
+  - The plan must describe:
+    - Functional scope.
+    - Files and modules to touch.
+    - Risks and technical considerations.
+- **Rule for the agent**:  
+  - If there is no plan for the current task, FIRST help define it before suggesting code changes.
+
+### 2. Implementation (Claude Code – Terminal)
+
+- **Tool**: Claude Code in Terminal (or equivalent code agent).
+- **Mandatory**:
+  - Implement strictly following what is defined in the plan (`.cursor/plans/*.md`).
+  - Use the command/instructions from the plan, for example:  
+    - _"Implement what is defined in `.cursor/plans/task.md`"_.
+- **Rule for the agent**:
+  - Do not deviate from the plan unless it is explicitly updated.
+  - If the plan is detected to be incomplete, propose updating the plan BEFORE continuing with the implementation.
+
+### 3. Supervision (Cursor – Visual Diff)
+
+- **Tool**: Cursor Visual Diff.
+- **Mandatory**:
+  - Review changes in real time in the editor.
+  - Explicitly accept/reject files and lines, ensuring that the changes match the plan.
+- **Rule for the agent**:
+  - Remind the user to review diffs when a large or multi-file change has been made.
+  - Do not assume every generated change is correct; encourage critical review.
+
+### 4. Polish (Cursor – Navigation / Quick Edit)
+
+- **Tool**: Cursor (Tab / Cmd+K, manual editing).
+- **Mandatory**:
+  - Make style corrections, micro visual tweaks, naming improvements, small refactors, and readability improvements once the base logic works.
+- **Rule for the agent**:
+  - Suggest clarity improvements, splitting components/hooks, and code cleanup in this phase, without altering the agreed functional behavior.
+
+### 5. Validation (Claude Code – Terminal)
+
+- **Tool**: Claude Code in Terminal (or test/linter agent).
+- **Mandatory**:
+  - Run the test suite and linter using the project commands.
+  - Instruct the agent: _"Run the tests and fix whatever fails"_ or equivalent.
+- **Rule for the agent**:
+  - Do not consider a task finished if:
+    - There are failing tests.
+    - There are linter errors introduced by recent changes.
+  - Propose fixes until the state is green.
+
+## General rules
+
+- **Mandatory sequence**: 1 → 2 → 3 → 4 → 5.  
+  Skipping a phase is only acceptable for trivial tasks (e.g. copy change) and must be mentioned explicitly.
+- **Feature documentation**:
+  - Every feature or large change must also comply with the documentation rule in `docs/features.md` defined in the other Cursor Rules for the project.
+- **Agent responsibility**:
+  - Remember this flow when the user asks to:
+    - "Implement X", "create a feature", "large refactor", "new module", etc.
+  - If the user tries to go directly to implementation without a plan, remind them of the Architecture phase.
+  - If implementation finishes without tests/linter, remind them of the Validation phase.
+
+  ### Naming convention for plans in `.cursor/plans/`
+
+- **Goal**: allow Claude skills to automatically find the most recent plan without having to read the contents of all files.
+- **Mandatory naming convention for plans**:
+  - Format: `NNN_<plan-slug>.md`
+  - Examples:
+    - `001_homicidios-dashboard-ui-clone.md`
+    - `002_homicidios-backend-integration.md`
+    - `003_homicidios-filtros-avanzados.md`
+  - **`NNN`**:
+    - Is an incremental integer with leading zeros (`001`, `002`, `003`, …).
+    - The highest number (`NNN`) always represents **the newest plan**.
+- **Rule for the agent (Architecture)**:
+  - When creating a new plan for this project, it must:
+    - Assign a new `NNN` prefix greater than existing ones.
+    - Name the file following the pattern `NNN_<slug>.md` inside `.cursor/plans/`.
+- **Integration with automatic implementation skills**:
+  - Claude skills can:
+    - List files in `.cursor/plans/`.
+    - Filter those matching `^\d+_.*\.md$`.
+    - Sort by the numeric prefix `NNN` and select the highest as the **current plan**.
+    - Execute Phase 2 (Implementation) with a standard instruction, for example:  
+      _"Implement what is defined in `.cursor/plans/NNN_<slug>.md` following the flow in `development-flow.mdc` (Phases 2–5)"_.

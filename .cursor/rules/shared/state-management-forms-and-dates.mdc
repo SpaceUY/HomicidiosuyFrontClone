@@ -1,0 +1,37 @@
+---
+globs: src/**/*.{ts,tsx}
+alwaysApply: false
+---
+# State, forms, types and dates
+
+- **TypeScript and types**
+  - Use TypeScript in all new components.
+  - Avoid `any`; configure `noImplicitAny` in `tsconfig.json`.
+  - Define interfaces/types close to the component/hook where they are used, unless they are shared across features.
+
+- **State management**
+  - Prefer **Zustand** for global state.
+  - Use **React Context** only for scoped state within a feature.
+  - Avoid deep prop drilling: use component composition or context if state crosses many levels.
+  - Keep form and UI state as local as possible to the component that consumes it.
+
+- **Redux**
+  - If Redux is used:
+    - Keep reducers per backend entity + reducers per feature for UI state.
+    - Take advantage of redux-devtools for debugging.
+    - Be aware of boilerplate; if the app is simple, consider alternatives.
+
+- **Props-controlled components**
+  - Reusable components should receive state and setters via props (controlled).
+  - This improves reuse and compatibility with global state managers and form libraries.
+  - Avoid excessive props drilling: if needed, lift to context or restructure composition.
+
+- **Forms**
+  - For complex forms, prefer **Formik** or **React Hook Form**.
+  - Choose **React Hook Form** when performance and bundle size are critical.
+  - Validation and error messages must be clear and visible; avoid silent validations.
+
+- **Dates**
+  - Use **date-fns** as the standard date handling library.
+  - Import only the functions needed to keep the bundle light.
+  - Leverage its immutable API to avoid unexpected mutations.
