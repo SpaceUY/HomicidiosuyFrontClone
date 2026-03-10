@@ -1,6 +1,6 @@
 ---
 name: web-quality-audit-fixes
-overview: Corregir los 21 hallazgos del web-quality-audit (accesibilidad, rendimiento, SEO, buenas prácticas y seguridad), priorizando críticos y high, en el orden óptimo para implementación por Claude.
+overview: Fix the 21 findings from the web-quality-audit (accessibility, performance, SEO, best practices and security), prioritizing critical and high ones, in the optimal order for implementation.
 todos:
   - id: mobile-nav
     content: Añadir navegación móvil (hamburger + drawer/sheet) para acceder a sidebars en pantallas < lg. Archivos: AppLayout.tsx, opcional Sheet de Shadcn.
@@ -47,21 +47,21 @@ todos:
 isProject: false
 ---
 
-## Objetivo
+## Goal
 
-Aplicar las correcciones del informe del web-quality-audit (skill) en el orden que minimice regresiones y maximice impacto: primero críticos y high, luego medium y low. Cada todo es una unidad de implementación que Claude puede ejecutar y validar (lint/tests) por separado.
+Apply the fixes from the web-quality-audit report (skill) in an order that minimizes regressions and maximizes impact: critical and high first, then medium and low. Each todo is an implementation unit that can be executed and validated (lint/tests) separately.
 
-## Orden de ejecución recomendado
+## Recommended execution order
 
-Seguir los `todos` en el orden del frontmatter. Dependencias breves:
-- `mobile-nav` es independiente.
-- `historical-query-enabled` toca hooks y componentes que ya existen.
-- `seo-meta-og` y `robots-preconnect` solo tocan `index.html` y `public/`.
-- `theme-persist` requiere `dashboardStore.ts` y posiblemente un efecto de hidratación.
-- `lazy-map` puede afectar la ruta/vista que importa `MapSection`; usar `Suspense` con fallback (ej. skeleton o mensaje).
-- El resto son cambios localizados en 1–2 archivos cada uno.
+Follow the `todos` in the order of the frontmatter. Brief dependencies:
+- `mobile-nav` is independent.
+- `historical-query-enabled` touches existing hooks and components.
+- `seo-meta-og` and `robots-preconnect` only touch `index.html` and `public/`.
+- `theme-persist` requires `dashboardStore.ts` and possibly a hydration effect.
+- `lazy-map` can affect the route/view that imports `MapSection`; use `Suspense` with a fallback (e.g. skeleton or message).
+- The rest are localized changes in 1–2 files each.
 
-## Referencia rápida por hallazgo del audit
+## Quick reference by audit finding
 
 | # | Prioridad | Todo id | Archivo(s) principal |
 |---|-----------|----------|------------------------|
@@ -80,64 +80,64 @@ Seguir los `todos` en el orden del frontmatter. Dependencias breves:
 | 21 | Low | spanish-accents | LeftSidebar.tsx |
 | 1 | Critical (doc) | doc-token-security | docs/features.md o api.ts |
 
-No incluidos como todos (opcional o fuera de alcance en este plan): #8 marcadores del mapa por teclado (leaflet-a11y o lista complementaria), #14 formas/patrones además de color en markers, #19 JSON-LD, #12 título dinámico por ruta (cuando exista routing).
+Not included as todos (optional or out of scope for this plan): #8 keyboard-accessible map markers (leaflet-a11y or complementary list), #14 shapes/patterns in addition to color on markers, #19 JSON-LD, #12 dynamic title per route (when routing exists).
 
-## Detalle por todo (para Claude)
+## Todo details
 
 ### mobile-nav
-- En `src/common/layout/AppLayout.tsx` los `<aside>` usan `hidden lg:flex`; en viewport &lt; lg no hay forma de abrir sidebars.
-- Añadir un botón hamburger (visible solo en &lt; lg) que abra un drawer/sheet o panel deslizante con el contenido del sidebar izquierdo (y opcionalmente derecho, o tabs Left/Right).
-- Usar componente Sheet (o similar) de Shadcn si está disponible; si no, un panel con estado open/close y overlay.
-- Asegurar que el mapa siga siendo el contenido principal en móvil cuando el drawer esté cerrado.
+- In `src/common/layout/AppLayout.tsx` the `<aside>` elements use `hidden lg:flex`; on viewport &lt; lg there is no way to open sidebars.
+- Add a hamburger button (visible only on &lt; lg) that opens a drawer/sheet or sliding panel with the left sidebar content (and optionally the right one, or tabs Left/Right).
+- Use Shadcn’s Sheet component (or similar) if available; otherwise a panel with open/close state and overlay.
+- Ensure the map remains the main content on mobile when the drawer is closed.
 
 ### historical-query-enabled
-- En `MapSection.tsx` y `LeftSidebar.tsx` se usa `useHistoricalHomicides`; cuando `selectedYear === 'all'` se pasa año 0 y se dispara `/homicides/historical/0`.
-- En el hook que define la query (p. ej. en `src/features/dashboard/hooks`), añadir `enabled: year != null && year > 0` (o equivalente).
-- Ajustar firma del hook para aceptar `year: number | null` y no ejecutar la query cuando sea `null` o 0.
+- In `MapSection.tsx` and `LeftSidebar.tsx` `useHistoricalHomicides` is used; when `selectedYear === 'all'` year 0 is passed and `/homicides/historical/0` is fired.
+- In the hook that defines the query (e.g. in `src/features/dashboard/hooks`), add `enabled: year != null && year > 0` (or equivalent).
+- Adjust the hook signature to accept `year: number | null` and not execute the query when it is `null` or 0.
 
 ### seo-meta-og
-- En `index.html` &lt;head&gt;: añadir `<meta name="description" content="Dashboard de estadísticas de homicidios en Uruguay. Datos actualizados, mapa interactivo y tendencias por departamento.">`.
-- Añadir og:title, og:description, og:image, og:url y twitter:card (y twitter:title/description si se desea). og:image puede ser una ruta a una imagen en `public/` (ej. `/og-image.png`).
+- In `index.html` &lt;head&gt;: add `<meta name="description" content="Homicide statistics dashboard for Uruguay. Updated data, interactive map and trends by department.">`.
+- Add og:title, og:description, og:image, og:url and twitter:card (and twitter:title/description if desired). og:image can be a path to an image in `public/` (e.g. `/og-image.png`).
 
 ### theme-persist
-- En `src/common/store/dashboardStore.ts`: usar el middleware `persist` de Zustand para la clave de tema (y opcionalmente otras preferencias).
-- Al inicializar el store, si no hay valor persistido, leer `window.matchMedia('(prefers-color-scheme: dark)').matches` para definir el valor por defecto.
-- Tener en cuenta hidratación (evitar mismatch SSR si en el futuro hay SSR).
+- In `src/common/store/dashboardStore.ts`: use Zustand’s `persist` middleware for the theme key (and optionally other preferences).
+- When initializing the store, if there is no persisted value, read `window.matchMedia('(prefers-color-scheme: dark)').matches` to define the default value.
+- Keep hydration in mind (avoid SSR mismatch if SSR is added later).
 
 ### lazy-map
-- Donde se importe `MapSection` (vista del dashboard), reemplazar el import por `const MapSection = React.lazy(() => import('./MapSection'))` (ruta relativa correcta).
-- Envolver el uso de `<MapSection />` en `<Suspense fallback={...}>`. El fallback puede ser un div con altura mínima o un skeleton para evitar CLS.
+- Wherever `MapSection` is imported (dashboard view), replace the import with `const MapSection = React.lazy(() => import('./MapSection'))` (correct relative path).
+- Wrap `<MapSection />` usage in `<Suspense fallback={...}>`. The fallback can be a div with minimum height or a skeleton to avoid CLS.
 
 ### a11y-svg-chart
-- En `LeftSidebar.tsx` en el &lt;svg&gt; del gráfico de tendencia (~línea 41): añadir `role="img"` y `aria-label="Gráfico de tendencia de casos de los últimos 6 meses"` (o texto equivalente).
+- In `LeftSidebar.tsx` on the trend chart &lt;svg&gt; (~line 41): add `role="img"` and `aria-label="Trend chart of cases for the last 6 months"` (or equivalent text).
 
 ### devtools-dev-only
-- En `src/common/providers/QueryProvider.tsx`: no importar estáticamente ReactQueryDevtools. Usar import condicional: solo en `import.meta.env.DEV` cargar el componente (p. ej. con `React.lazy` y mostrarlo dentro de un condicional).
+- In `src/common/providers/QueryProvider.tsx`: do not import ReactQueryDevtools statically. Use conditional import so the component only loads in `import.meta.env.DEV` (e.g. with `React.lazy` and rendered inside a conditional).
 
 ### error-boundary
-- Crear un componente de error boundary en `src/common/components/` (o similar) que capture errores, muestre un mensaje y opción de reintentar.
-- En `src/main.tsx` envolver el árbol de la app (dentro de los providers necesarios) con este boundary.
+- Create an error boundary component in `src/common/components/` (or similar) that captures errors, shows a message and a retry option.
+- In `src/main.tsx` wrap the app tree (inside the necessary providers) with this boundary.
 
 ### semantics-h1-main
-- El &lt;h1&gt; no debe estar solo en el aside. Mover el título principal de la página al &lt;main&gt; (o a la vista que contiene el mapa) como &lt;h1&gt; (puede ser visualmente oculto si el diseño lo requiere). En el sidebar izquierdo cambiar el título a &lt;h2&gt;.
+- The &lt;h1&gt; should not live only in the aside. Move the main page title to &lt;main&gt; (or to the view that contains the map) as &lt;h1&gt; (it can be visually hidden if the design requires it). In the left sidebar change the title to &lt;h2&gt;.
 
 ### zustand-useshallow
-- En `LeftSidebar.tsx` hay varias llamadas a `useDashboardStore(...)`. Sustituir por una sola llamada usando `useShallow` de Zustand: `useDashboardStore(useShallow(s => ({ selectedYear: s.selectedYear, setSelectedYear: s.setSelectedYear, ... })))` con todas las propiedades necesarias.
+- In `LeftSidebar.tsx` there are several calls to `useDashboardStore(...)`. Replace them with a single call using Zustand’s `useShallow`: `useDashboardStore(useShallow(s => ({ selectedYear: s.selectedYear, setSelectedYear: s.setSelectedYear, ... })))` with all needed properties.
 
 ### robots-preconnect
-- Crear `public/robots.txt` con reglas básicas (User-agent, Allow/Disallow según necesidad).
-- En `index.html` &lt;head&gt; añadir `<link rel="preconnect" href="https://basemaps.cartocdn.com" crossorigin>`.
+- Create `public/robots.txt` with basic rules (User-agent, Allow/Disallow as needed).
+- In `index.html` &lt;head&gt; add `<link rel="preconnect" href="https://basemaps.cartocdn.com" crossorigin>`.
 
 ### env-safety
-- Comprobar que `.env` está en `.gitignore`. Crear `.env.example` con las variables usadas (p. ej. `VITE_API_BASE_URL=`) sin valores sensibles.
+- Verify that `.env` is in `.gitignore`. Create `.env.example` with the variables used (e.g. `VITE_API_BASE_URL=`) without sensitive values.
 
 ### spanish-accents
-- En `LeftSidebar.tsx` revisar textos: "Últimos" (no "Ultimos"), "Estadísticas" donde corresponda, y otros según el copy del audit (línea ~106, ~138).
+- In `LeftSidebar.tsx` double-check texts: "Últimos" (not "Ultimos"), "Estadísticas" where applicable, and others according to the audit copy (line ~106, ~138).
 
 ### doc-token-security
-- Añadir en `docs/features.md` una entrada que describa que el token de auth se guarda en localStorage y el riesgo asociado (XSS); documentar la intención de migrar a cookies httpOnly cuando el backend lo permita. Alternativamente, un comentario claro en `src/common/services/api.ts` junto a donde se lee el token.
+- Add an entry in `docs/features.md` that describes that the auth token is stored in localStorage and the associated risk (XSS); document the intention to migrate to httpOnly cookies when the backend allows it. Alternatively, a clear comment in `src/common/services/api.ts` next to where the token is read.
 
-## Validación
+## Validation
 
-- Tras cada todo (o bloque de todos relacionados): ejecutar linter y tests del proyecto según `.cursor/rules/development-flow.mdc` (Fase 5).
-- Actualizar `docs/features.md` con una entrada de feature "Correcciones Web Quality Audit" según la regla de documentación del proyecto.
+- After each todo (or block of related todos): run linter and tests according to `.cursor/rules/development-flow.mdc` (Phase 5).
+- Update `docs/features.md` with a "Web Quality Audit Fixes" feature entry according to the project’s documentation rule.

@@ -60,6 +60,69 @@ export interface CounterResponse {
   count: number
 }
 
+export interface CreateIncidentDto {
+  dept: string
+  address: string
+  date: string
+  age: string
+  gender: string
+  weapon: string
+  source: string
+  desc: string
+}
+
+// --- Homicide Points (admin CRUD) ---
+
+export type HomicideGender = 'Hombre' | 'Mujer' | 'Otro'
+
+export type HomicideWeapon =
+  | 'Arma de Fuego'
+  | 'Arma Blanca'
+  | 'Objeto'
+  | 'Otras'
+  | 'Desconocido'
+
+export interface HomicidePoint {
+  id: string
+  department: string
+  address: string
+  date: string
+  gender: HomicideGender
+  age: number
+  weapon: HomicideWeapon
+  sourceUrl?: string
+  description?: string
+  lat: number
+  lng: number
+  createdAt: string
+}
+
+export interface CreateHomicidePointDto {
+  department: string
+  address: string
+  date: string
+  gender: HomicideGender
+  age: number
+  weapon: HomicideWeapon
+  sourceUrl?: string
+  description?: string
+  lat: number
+  lng: number
+}
+
+export type UpdateHomicidePointDto = Partial<CreateHomicidePointDto>
+
+// --- Data Store ---
+
+export type DatasetKey = 'current' | 'historical-2025' | 'departments' | 'barrios'
+
+export interface SyncAllResult {
+  current: 'ok' | 'error'
+  'historical-2025': 'ok' | 'error'
+  departments: 'ok' | 'error'
+  barrios: 'ok' | 'error'
+}
+
 export interface ExtractApisDto {
   url: string
   maxDepth?: number

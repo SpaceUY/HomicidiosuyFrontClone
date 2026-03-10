@@ -8,7 +8,12 @@
       "Bash(npx shadcn@latest:*)",
       "Bash(ls:*)",
       "Bash(npx eslint:*)",
-      "Bash(npm run:*)"
+      "Bash(npm run:*)",
+      "Bash(pnpm add:*)",
+      "Bash(pnpm lint:*)",
+      "Bash(pnpm build:*)",
+      "Bash(mv:*)",
+      "Bash(pnpm run:*)"
     ]
   }
 }

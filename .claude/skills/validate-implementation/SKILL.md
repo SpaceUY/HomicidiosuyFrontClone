@@ -1,150 +1,86 @@
----
-name: validate-implementation
-description: Validate implemented frontend code against a plan's acceptance criteria and this repo's coding standards. Use when the user asks to "/validate", "validate implementation", "check against acceptance criteria", or to review a completed feature/PR for alignment with the plan and .cursor/rules (frontend, code-style-and-solid, architecture-and-folders).
-metadata:
-  author: homicidios-front
-  version: "1.0"
----
+# Skill: Validar implementación contra reglas del proyecto
 
-# Validación de implementación vs plan y estándares
+Usar esta skill cuando se pida **validar la implementación**, **revisar cumplimiento de reglas**, **auditar código contra estándares del proyecto** o **verificar que el código cumple las Cursor Rules**.
 
-Este skill guía una revisión sistemática de una implementación frontend (React/TS) contra:
-
-- Los **acceptance criteria** del plan actual.
-- Los **estándares del proyecto**, especialmente:
-  - `.cursor/rules/frontend.mdc`
-  - `.cursor/rules/code-style-and-solid.mdc`
-  - `.cursor/rules/architecture-and-folders.mdc`
-  - (y otros `.cursor/rules/*.mdc` relevantes si existen).
-
-El objetivo es dar una respuesta tipo checklist, con evidencia concreta (archivos y, cuando sea útil, líneas).
+Al validar, revisar el código (archivos indicados o cambios recientes) contra **todas** las reglas siguientes. Para cada regla, comprobar los puntos listados y reportar incumplimientos con archivo y línea o fragmento cuando sea posible.
 
 ---
 
-## 1. Identificar el alcance de la validación
+## 1. Arquitectura y carpetas (architecture-and-folders)
 
-1. **Determinar qué se está validando**:
-   - Leer el contexto de la conversación (plan activo, último resumen, mensaje del usuario).
-   - Si el usuario menciona una feature, ticket o PR concreto, usar ese nombre como título del informe.
-2. **Obtener los acceptance criteria**:
-   - Si el plan ya está en el chat (modo plan de Claude), reutilizar esa sección.
-   - Si no está claro:
-     - Pedir al usuario que pegue o confirme los acceptance criteria.
-3. **Delimitar el código relevante**:
-   - Priorizar:
-     - Archivos tocados en este cambio (diff de git, PR, rama actual) si esa info está disponible.
-     - En su defecto, usar:
-       - Rutas o archivos mencionados en el plan.
-       - Búsquedas por nombre de feature, componentes o textos de UI usando herramientas de búsqueda (Grep/Glob).
+- [ ] **Módulos en `src/modules`**: Las features están en `src/modules/<modulo>/` con subcarpetas: `components/`, `views/`, `hooks/`, `routes/`, `store/`, `types/`, `helpers/`.
+- [ ] **Compartido en `src/common`**: Lo que se usa en más de un módulo está en `src/common` (components, hooks, helpers, types, etc.).
+- [ ] **Estructura base**: `src/assets/` para estáticos; `src/common/` para compartido; `src/services/` para API no ligada a un módulo; `src/routes/` y `src/store/` si aplica.
+- [ ] **Vistas vs componentes**: Las páginas/rutas viven en `views/`; las piezas reutilizables en `components/`.
+- [ ] **Tamaño de archivos**: Ningún componente supera ~300 líneas; si supera, hay que extraer subcomponentes o hooks.
+- [ ] **Assets**: Imágenes, fuentes y estilos globales en `src/assets/`; no hay duplicados innecesarios en módulos.
 
 ---
 
-## 2. Cargar estándares del proyecto
+## 2. Estilo de código y SOLID (code-style-and-solid)
 
-Antes de revisar el código, leer los archivos de reglas relevantes para entender el “contrato” del proyecto:
-
-- ` .cursor/rules/architecture-and-folders.mdc`
-- ` .cursor/rules/frontend.mdc`
-- ` .cursor/rules/code-style-and-solid.mdc`
-- Otros `.cursor/rules/*.mdc` si el contexto lo sugiere (por ejemplo, testing, performance, etc.).
-
-Usar estos documentos como fuente de verdad para:
-
-- Estructura de carpetas (modular, `src/modules`, `src/common`, `src/views`, etc.).
-- Stack y patrones de React/TypeScript, Query, Zustand, Tailwind/Shadcn.
-- Estilo de código, SOLID, DRY.
-- Accesibilidad, pruebas, performance, etc.
-
-No reescribir todo su contenido en la respuesta; solo aplicar sus reglas y citar los puntos relevantes cuando haya desviaciones.
+- [ ] **SRP**: Cada componente/hook/función tiene una responsabilidad clara; no se mezcla lógica de negocio, UI y side effects en la misma función.
+- [ ] **Componentes funcionales**: Se usan componentes funcionales con hooks, no clases.
+- [ ] **Nombres descriptivos**: Variables/funciones claros (`isLoading`, `userList`, `handleSubmit`); se evitan `data`, `info`, `handle` genéricos y abreviaturas crípticas.
+- [ ] **Estado**: Se usa `setState(prev => ...)` cuando el nuevo estado depende del anterior; no se muta estado directamente.
+- [ ] **DRY**: No hay lógica repetida de fetching, parseo o validación; está centralizada en hooks/helpers compartidos.
+- [ ] **Composición**: Se prefiere composición y `children` sobre prop drilling; contenedores reciben `children` cuando tiene sentido.
+- [ ] **Documentación**: JSDoc/TS en componentes complejos o reutilizables; no comentarios obvios.
+- [ ] **Funciones**: Funciones acotadas (~20–30 líneas); 0–2 parámetros o objeto de opciones; sin efectos secundarios ocultos.
+- [ ] **Sin magia**: Constantes con nombre para números/cadenas repetidos (`MAX_ITEMS`, `STATUS_PENDING`).
+- [ ] **Anidación**: Poca anidación; early returns y funciones con nombre en lugar de bloques anidados profundos.
+- [ ] **Consistencia**: Mismo estilo de nombres, orden de props y estructura en archivos similares.
 
 ---
 
-## 3. Revisar aceptación de criterios funcionales
+## 3. Data fetching y API (data-fetching-and-api)
 
-Para cada acceptance criterion del plan:
-
-1. **Localizar la implementación**:
-   - Buscar componentes, hooks, vistas y servicios mencionados en el plan.
-   - Usar las herramientas de búsqueda para encontrar:
-     - Textos de UI relevantes.
-     - Nombres de componentes o hooks.
-     - Rutas o endpoints mencionados.
-2. **Verificar comportamiento** (a nivel estático / razonamiento):
-   - Comprobar que haya lógica y UI suficientes para cumplir lo descrito.
-   - Revisar flujos básicos: entradas del usuario, validaciones, manejo de errores, estados de carga.
-   - Verificar que rutas, parámetros, y shape de los datos coinciden razonablemente con lo esperado.
-3. **Asignar un estado por criterio**:
-   - **PASS**: claramente implementado y consistente con el criterio.
-   - **FAIL**: falta la funcionalidad, está incompleta o contradice el criterio.
-   - **UNCLEAR**: no hay suficiente evidencia estática; detallar qué falta comprobar o preguntar al usuario.
-
-Al documentar, siempre que sea posible, enlazar evidencia: archivos concretos (y, si ayuda, rangos de líneas aproximados).
+- [ ] **React Query**: Uso de React Query como solución principal de fetching/caching; `useQuery` para GET, `useMutation` para escritura.
+- [ ] **QueryClient**: QueryClient global con `staleTime` razonable (p. ej. 5 min).
+- [ ] **Query keys**: `queryKey` descriptivos y consistentes.
+- [ ] **Invalidación**: Tras mutaciones se invalida con `queryClient.invalidateQueries` (o equivalente).
+- [ ] **Axios**: Una única instancia con `baseURL` desde env; interceptores para token y 401/403; no duplicar configuración por archivo.
+- [ ] **RTK Query**: Solo si ya hay Redux Toolkit; con `tagTypes`, `providesTags`/`invalidatesTags` y API centralizada.
+- [ ] **Estados de carga/error**: Se manejan explícitamente `isLoading`, `isError` y empty states.
+- [ ] **JSX**: Lógica compleja de datos no está en el JSX; está en hooks o helpers.
 
 ---
 
-## 4. Revisar estándares de código y arquitectura
+## 4. Estado, formularios y fechas (state-management-forms-and-dates)
 
-Sobre los **archivos relevantes** (idealmente los modificados en la feature):
-
-1. **Arquitectura y estructura de carpetas** (`architecture-and-folders.mdc`):
-   - Verificar que los archivos viven en:
-     - `src/modules/<modulo>/...` para lógica específica de feature.
-     - `src/common/...` para componentes/hooks reutilizables.
-     - `src/views`, `src/routes`, `src/services`, etc., según corresponda.
-   - Señalar violaciones evidentes (por ejemplo, lógica de negocio global en rutas, assets duplicados, vistas con demasiada responsabilidad).
-
-2. **Reglas de frontend** (`frontend.mdc`):
-   - Confirmar que:
-     - Se usa TypeScript y se evita `any` innecesario.
-     - Componentes tienen responsabilidad clara y no son excesivamente grandes.
-     - Se sigue la convención de nombres (por ejemplo `isLoading`, `handleX`, `userList`).
-     - Se usa Tailwind/Shadcn correctamente (sin CSS innecesario ni clases caóticas).
-     - La estructura modular (`/common`, `/features`, `/views`, `/routes`) se respeta en lo posible.
-   - Señalar puntos concretos donde no se cumpla (archivo + breve explicación).
-
-3. **Estilo de código y SOLID** (`code-style-and-solid.mdc`):
-   - Comprobar:
-     - SRP: funciones/componentes con una única responsabilidad.
-     - No mezclar lógica de negocio, UI y side effects en la misma función cuando se pueda evitar.
-     - Uso correcto de estado (sin mutaciones directas, `setState(prev => ...)` cuando proceda).
-     - DRY: lógica duplicada que debería extraerse a hooks/utils.
-   - Anotar violaciones claras con ejemplos concretos de archivos.
-
-4. **Otras reglas relevantes**:
-   - Si hay reglas específicas de testing, performance, accesibilidad, etc., revisarlas para esta feature (por ejemplo: componentes críticos tienen tests, uso de skeletons, navegación por teclado, etc.).
-
-No es necesario listar cada regla que sí se cumple; centrarse en violaciones o riesgos para mantener la respuesta manejable.
+- [ ] **TypeScript**: Componentes nuevos en TypeScript; se evita `any`; `noImplicitAny` activo en tsconfig.
+- [ ] **Tipos**: Interfaces/tipos definidos cerca de su uso o en común si se comparten entre features.
+- [ ] **Estado global**: Preferencia por Zustand; React Context solo para estado acotado a una feature.
+- [ ] **Prop drilling**: Evitar muchos niveles; usar composición o context.
+- [ ] **Estado local**: Formularios y estado de UI lo más local posible al componente que lo usa.
+- [ ] **Componentes controlados**: Componentes reutilizables reciben estado y setters por props (controlados).
+- [ ] **Formularios**: Formik o React Hook Form en formularios complejos; validación y errores visibles, no silenciosos.
+- [ ] **Fechas**: date-fns para fechas; importar solo las funciones necesarias; usar API inmutable.
 
 ---
 
-## 5. Formato de salida
+## 5. UI, ShadCN, Tailwind y accesibilidad (ui-shadcn-tailwind-and-accessibility)
 
-Responder siempre con una estructura clara y escaneable, por ejemplo:
+- [ ] **ShadCN/UI**: Componentes base de UI desde ShadCN/UI.
+- [ ] **Tailwind**: Layout y estilos con Tailwind; personalización alineada con identidad del proyecto.
+- [ ] **Mobile-first**: Uso de breakpoints `sm`, `md`, `lg`, `xl` donde aplique.
+- [ ] **Clases**: Clases legibles; expresiones repetidas extraídas a componente o helper.
+- [ ] **Teclado**: Todos los elementos interactivos navegables por teclado.
+- [ ] **aria-label**: Botones de icono y controles sin texto tienen `aria-label` (o equivalente accesible).
+- [ ] **Contraste y semántica**: Contraste mínimo 4.5:1 y HTML semántico.
+- [ ] **Estados loading/error**: Donde aplique, regiones `aria-live` para loading y error.
+- [ ] **Tipografía**: Fuentes, tamaños y jerarquía de headings estandarizados; no variantes ad‑hoc por componente.
 
-## /validate – <nombre de feature o plan>
+---
 
-### Summary
-- **Status**: PASS | FAIL | MIXED
-- **Scope**: archivos/rutas principales revisados
-- **Notes**: breve resumen de lo más importante (1–3 frases)
+## Cómo ejecutar la validación
 
-### Acceptance criteria
-| # | Criterion | Status | Evidence (files) | Notes |
-|---|-----------|--------|------------------|-------|
-| 1 | ...       | PASS   | `src/...`        | ...   |
-| 2 | ...       | FAIL   | `src/...`        | ...   |
-| 3 | ...       | UNCLEAR| —                | Need clarification about ... |
+1. **Alcance**: Si el usuario indica archivos o una feature, limitar la revisión a esos archivos/carpetas; si no, revisar los archivos tocados en la tarea o en `src/` según convenga.
+2. **Recorrer las 5 secciones** arriba y marcar cada ítem como cumplido o no.
+3. **Reportar**:
+   - Resumen: cuántos ítems por regla están OK y cuántos fallan.
+   - Por cada incumplimiento: regla, ítem, archivo(s) y, si aplica, línea o fragmento de código.
+   - Sugerencias concretas de cambio (refactors, movimientos de archivos, nombres, etc.).
+4. **No inventar incumplimientos**: Si algo no aplica al código revisado (p. ej. no hay formularios ni fechas), indicar "N/A" para esos ítems en lugar de fallar.
 
-### Code standards
-- **Architecture & folders**: PASS/FAIL – explicación corta (+ archivos relevantes).
-- **Frontend rules**: PASS/FAIL – puntos clave (nombres, patrones React/TS, etc.).
-- **Code style & SOLID**: PASS/FAIL – puntos clave (SRP, DRY, estado, etc.).
-- **Other rules** (testing, performance, a11y, etc.): solo si aplican.
-
-### Recommended follow-ups
-- **Must fix before merge**:
-  - Item 1 (archivo + motivo).
-  - Item 2...
-- **Nice to have**:
-  - Refactor/cleanup sugeridos.
-  - Mejoras de tests, documentación, etc.
+Al terminar, dar un veredicto claro: **Cumple** / **Cumple con observaciones** / **No cumple**, y listar las acciones prioritarias para acercarse al cumplimiento total.

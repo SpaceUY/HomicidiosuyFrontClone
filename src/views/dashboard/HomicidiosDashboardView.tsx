@@ -1,9 +1,9 @@
 import { lazy, Suspense } from 'react'
 import { AppLayout } from '@/common/layout/AppLayout'
-import { LeftSidebar } from '@/features/dashboard/components/LeftSidebar'
-import { RightSidebar } from '@/features/dashboard/components/RightSidebar'
+import { LeftSidebar } from '@/modules/dashboard/components/LeftSidebar'
+import { RightSidebar } from '@/modules/dashboard/components/RightSidebar'
 
-const MapSection = lazy(() => import('@/features/dashboard/components/MapSection'))
+const MapSection = lazy(() => import('@/modules/dashboard/components/MapSection'))
 
 function MapFallback() {
   return (

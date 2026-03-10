@@ -132,5 +132,26 @@
         "optimize my website"
       ]
     }
+  },
+  "agents": {
+    "accessibility-tester": {
+      "description": "Use this agent when you need comprehensive accessibility testing, WCAG compliance verification, or assessment of assistive technology support.",
+      "path": ".claude/agents/accessibility-tester.md"
+    },
+    "frontend-developer": {
+      "description": "Use when building complete frontend applications across React, Vue, and Angular frameworks requiring multi-framework expertise and full-stack integration.",
+      "path": ".claude/agents/frontend-developer.md"
+    },
+    "typescript-pro": {
+      "description": "Use when implementing TypeScript code requiring advanced type system patterns, complex generics, type-level programming, or end-to-end type safety across full-stack applications.",
+      "path": ".claude/agents/typescript-pro.md"
+    },
+    "ui-designer": {
+      "description": "Use this agent when designing visual interfaces, creating design systems, building component libraries, or refining user-facing aesthetics requiring expert visual design, interaction patterns, and accessibility considerations.",
+      "path": ".claude/agents/ui-designer.md"
+    }
+  },
+  "enabledPlugins": {
+    "impeccable@impeccable": true
   }
 }

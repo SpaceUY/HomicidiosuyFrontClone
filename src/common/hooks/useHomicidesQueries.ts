@@ -7,7 +7,16 @@ import {
   getCounter,
 } from '@/common/services/homicidesApi'
 import type { HomicideData, Incident } from '@/common/types/api/homicides'
-import type { HomicideCase } from '../types'
+
+export interface HomicideCase {
+  id: string
+  date: string
+  title: string
+  description: string
+  status: 'Homicidio' | 'Rapiña' | 'Ajuste de cuentas' | 'Femicidio'
+  department: string
+  coordinates: [number, number]
+}
 
 /** Map a backend Incident to the frontend HomicideCase shape used by UI components. */
 function toHomicideCase(incident: Incident): HomicideCase {

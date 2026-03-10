@@ -2,7 +2,7 @@
 globs: src/**/*.{ts,tsx}
 alwaysApply: false
 ---
-# Estado, formularios, tipos y fechas
+# State, forms, types and dates
 
 - **TypeScript y tipos**
   - Usar TypeScript en todos los componentes nuevos.

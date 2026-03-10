@@ -4,6 +4,7 @@ import type {
   HistoricalData,
   GeoJsonData,
   CounterResponse,
+  CreateIncidentDto,
 } from '@/common/types/api/homicides'
 
 export async function getCurrentHomicides(): Promise<HomicideData> {
@@ -29,4 +30,12 @@ export async function getBarriosGeo(): Promise<GeoJsonData> {
 export async function getCounter(): Promise<CounterResponse> {
   const { data } = await api.get<CounterResponse>('/homicides/counter')
   return data
+}
+
+/**
+ * Create a new homicide incident.
+ * Stub: if the backend does not yet expose POST /homicides, this will fail gracefully.
+ */
+export async function createIncident(body: CreateIncidentDto): Promise<void> {
+  await api.post('/homicides', body)
 }

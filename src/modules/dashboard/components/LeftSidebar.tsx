@@ -1,9 +1,11 @@
+import { Link } from 'react-router-dom'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { useShallow } from 'zustand/react/shallow'
 import { useDashboardStore } from '@/common/store/dashboardStore'
+import { useAuthStore } from '@/common/store/authStore'
 import { useCurrentHomicides, useHistoricalHomicides } from '../hooks/useHomicidesQueries'
 import type { YearFilter } from '../types'
 
@@ -74,6 +76,8 @@ function TrendChart({ data }: { data: { month: string; count: number }[] }) {
 }
 
 export function LeftSidebar() {
+  const isAdmin = useAuthStore((s) => s.isAdmin)
+
   const { selectedYear, setSelectedYear, toggleTheme, theme, selectedCaseId, setSelectedCaseId } =
     useDashboardStore(
       useShallow((s) => ({
@@ -111,14 +115,21 @@ export function LeftSidebar() {
           <h2 className="text-lg font-bold tracking-tight">HomicidiosUY</h2>
           <p className="text-xs text-muted-foreground">Estadísticas en tiempo real</p>
         </div>
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={toggleTheme}
-          aria-label="Cambiar tema"
-        >
-          {theme === 'dark' ? 'Modo Claro' : 'Modo Oscuro'}
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={toggleTheme}
+            aria-label="Cambiar tema"
+          >
+            {theme === 'dark' ? 'Modo Claro' : 'Modo Oscuro'}
+          </Button>
+          <Button variant="ghost" size="sm" asChild>
+            <Link to={isAdmin ? '/admin' : '/login'}>
+              {isAdmin ? 'Admin' : 'Login'}
+            </Link>
+          </Button>
+        </div>
       </div>
 
       <div className="flex gap-1">

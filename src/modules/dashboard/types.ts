@@ -1,12 +1,4 @@
-export interface HomicideCase {
-  id: string
-  date: string
-  title: string
-  description: string
-  status: 'Homicidio' | 'Rapiña' | 'Ajuste de cuentas' | 'Femicidio'
-  department: string
-  coordinates: [number, number]
-}
+export type { HomicideCase } from '@/common/hooks/useHomicidesQueries'
 
 export interface CommunityTopic {
   id: string

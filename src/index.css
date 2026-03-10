@@ -43,6 +43,8 @@
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-ring: var(--sidebar-ring);
+    --color-admin: var(--admin);
+    --color-admin-sidebar: var(--admin-sidebar);
 }
 
 :root {
@@ -78,6 +80,8 @@
     --sidebar-accent-foreground: oklch(0.205 0 0);
     --sidebar-border: oklch(0.922 0 0);
     --sidebar-ring: oklch(0.708 0 0);
+    --admin: #131620;
+    --admin-sidebar: #1a1d2e;
 }
 
 .dark {

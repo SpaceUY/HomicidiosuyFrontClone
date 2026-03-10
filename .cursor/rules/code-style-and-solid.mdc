@@ -1,10 +1,10 @@
 ---
-description: Estilo de código, SOLID y buenas prácticas generales
+description: Estilo de código, SOLID, Clean Code y buenas prácticas generales
 globs: src/**/*.{ts,tsx}
 alwaysApply: false
 ---
 
-# Estilo de código y SOLID
+# Estilo de código, SOLID y Clean Code
 
 - **Principios generales**
   - Aplicar **SRP**: cada componente/hook/función debe tener una responsabilidad clara.
@@ -32,3 +32,12 @@ alwaysApply: false
 - **Documentación ligera**
   - Usar comentarios JSDoc/TS para componentes complejos o reutilizables (descripción, props, ejemplo).
   - Evitar comentarios obvios que solo repitan lo que ya se lee en el código.
+
+- **Estándares Clean Code**
+  - **Funciones pequeñas**: una función hace una sola cosa; si supera ~20–30 líneas, considerar extraer lógica a subfunciones o hooks.
+  - **Pocos argumentos**: preferir 0–2 parámetros; si son más, agrupar en un objeto de opciones o dividir responsabilidades.
+  - **Sin efectos secundarios ocultos**: las funciones no deben modificar estado externo ni causar side effects no declarados en su nombre/contrato.
+  - **Evitar números y cadenas mágicas**: usar constantes con nombre (`MAX_ITEMS`, `STATUS_PENDING`) en lugar de literales dispersos.
+  - **Poca anidación**: limitar niveles de `if`/`for` anidados; usar early returns y extraer bloques a funciones con nombre claro.
+  - **Código autodocumentado**: preferir nombres y estructura que expliquen la intención; si hace falta un comentario largo, valorar refactorizar.
+  - **Consistencia**: mismo estilo de nombres, orden de props y estructura en archivos similares dentro del proyecto.

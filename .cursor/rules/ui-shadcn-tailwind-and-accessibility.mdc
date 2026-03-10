@@ -1,31 +1,31 @@
 ---
-description: Estándares de UI con ShadCN/UI, Tailwind y accesibilidad
+description: UI standards with ShadCN/UI, Tailwind and accessibility
 globs: src/**/*.{ts,tsx,jsx,tsx}
 alwaysApply: false
 ---
 
-# UI, ShadCN/UI y estilos
+# UI, ShadCN/UI and styles
 
-- **Stack visual estándar**
-  - Usar **ShadCN/UI** como librería base de componentes en proyectos React.
-  - Usar **Tailwind CSS** para layout y estilos personalizados.
-  - Personalizar los componentes de ShadCN/UI para alinear con la identidad visual del proyecto (colores, spacing, tipografía).
+- **Standard visual stack**
+  - Use **ShadCN/UI** as the base component library in React projects.
+  - Use **Tailwind CSS** for layout and custom styles.
+  - Customize ShadCN/UI components to align with the project visual identity (colors, spacing, typography).
 
-- **Componentes de diseño**
-  - Opcionalmente usar una carpeta de `design/` para componentes puramente visuales (sin lógica).
-  - Componer estos componentes de diseño dentro de `components/` para piezas más complejas.
+- **Design components**
+  - Optionally use a `design/` folder for purely visual components (no logic).
+  - Compose these design components inside `components/` for more complex pieces.
 
-- **Buenas prácticas con Tailwind**
-  - Enfocarse en mobile‑first (`sm`, `md`, `lg`, `xl`).
-  - Mantener clases legibles; si una expresión de clases se repite, extraer a componente o helper.
-  - Usar componentes como `Card`, `SkeletonLoader`, etc., con clases Tailwind reutilizables.
+- **Best practices with Tailwind**
+  - Focus on mobile‑first (`sm`, `md`, `lg`, `xl`).
+  - Keep classes readable; if a class expression repeats, extract to a component or helper.
+  - Use components such as `Card`, `SkeletonLoader`, etc., with reusable Tailwind classes.
 
-- **Accesibilidad**
-  - Todos los elementos interactivos deben ser navegables por teclado.
-  - Proveer `aria-label` en icon buttons y controles sin texto.
-  - Respetar contraste mínimo 4.5:1 y usar HTML semántico.
-  - Manejar estados de loading y error con regiones `aria-live` cuando corresponda.
+- **Accessibility**
+  - All interactive elements must be keyboard navigable.
+  - Provide `aria-label` on icon buttons and controls without text.
+  - Respect minimum contrast ratio 4.5:1 and use semantic HTML.
+  - Handle loading and error states with `aria-live` regions when appropriate.
 
-- **Tipografía**
-  - Estandarizar fuentes, tamaños y jerarquía de headings.
-  - No crear variantes ad‑hoc por componente; reutilizar estilos tipográficos definidos globalmente.
+- **Typography**
+  - Standardize fonts, sizes and heading hierarchy.
+  - Do not create ad‑hoc variants per component; reuse globally defined typography styles.

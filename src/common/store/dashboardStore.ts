@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import type { YearFilter, Theme, TopicTab } from '@/features/dashboard/types'
+import type { YearFilter, Theme, TopicTab } from '@/modules/dashboard/types'
 
 interface DashboardState {
   selectedYear: YearFilter
