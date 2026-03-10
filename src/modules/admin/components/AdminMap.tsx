@@ -1,7 +1,7 @@
 import 'leaflet/dist/leaflet.css'
 import { MapContainer, TileLayer, CircleMarker, Tooltip, useMapEvents, Marker } from 'react-leaflet'
 import L from 'leaflet'
-import type { HomicidePoint } from '@/common/types/api/homicides'
+import type { HomicidePoint, Incident } from '@/common/types/api/homicides'
 
 // Fix default marker icon for Leaflet + bundlers
 const defaultIcon = L.icon({
@@ -14,6 +14,7 @@ const defaultIcon = L.icon({
 
 interface AdminMapProps {
   points: HomicidePoint[]
+  incidents?: Incident[]
   onMapClick?: (coords: { lat: number; lng: number }) => void
   selectedCoords?: { lat: number; lng: number } | null
 }
@@ -27,7 +28,7 @@ function MapClickHandler({ onClick }: { onClick: (coords: { lat: number; lng: nu
   return null
 }
 
-export function AdminMap({ points, onMapClick, selectedCoords }: AdminMapProps) {
+export function AdminMap({ points, incidents = [], onMapClick, selectedCoords }: AdminMapProps) {
   return (
     <MapContainer
       center={[-33.0, -56.0]}
@@ -43,16 +44,39 @@ export function AdminMap({ points, onMapClick, selectedCoords }: AdminMapProps) 
       {selectedCoords && (
         <Marker position={[selectedCoords.lat, selectedCoords.lng]} icon={defaultIcon} />
       )}
+      {/* General incidents (from /homicides/current) - red markers */}
+      {incidents.map((inc) => (
+        <CircleMarker
+          key={`inc-${inc.id}`}
+          center={[inc.lat, inc.lon]}
+          radius={5}
+          pathOptions={{
+            color: '#ef4444',
+            fillColor: '#ef4444',
+            fillOpacity: 0.5,
+            weight: 1,
+          }}
+        >
+          <Tooltip direction="top" offset={[0, -8]}>
+            <div className="text-sm">
+              <p className="font-semibold">{inc.dept}</p>
+              <p className="text-xs">{inc.date}</p>
+              <p className="text-xs">{inc.weapon}</p>
+            </div>
+          </Tooltip>
+        </CircleMarker>
+      ))}
+      {/* Admin-created points - purple markers */}
       {points.map((point) => (
         <CircleMarker
-          key={point.id}
+          key={`pt-${point.id}`}
           center={[point.lat, point.lng]}
-          radius={6}
+          radius={7}
           pathOptions={{
             color: '#a855f7',
             fillColor: '#a855f7',
-            fillOpacity: 0.6,
-            weight: 1,
+            fillOpacity: 0.7,
+            weight: 2,
           }}
         >
           <Tooltip direction="top" offset={[0, -8]}>

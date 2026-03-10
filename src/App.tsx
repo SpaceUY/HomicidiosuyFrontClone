@@ -3,12 +3,17 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import { useDashboardStore } from '@/common/store/dashboardStore'
 import { HomicidiosDashboardView } from '@/views/dashboard/HomicidiosDashboardView'
 import { LoginView } from '@/modules/auth/views/LoginView'
+import { CommunityPostView } from '@/modules/dashboard/views/CommunityPostView'
 import { adminRoutes } from '@/modules/admin/routes'
 
 const router = createBrowserRouter([
   {
     path: '/',
     element: <HomicidiosDashboardView />,
+  },
+  {
+    path: '/community/post/:id',
+    element: <CommunityPostView />,
   },
   {
     path: '/login',

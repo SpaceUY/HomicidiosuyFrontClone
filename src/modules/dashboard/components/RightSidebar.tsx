@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -89,9 +90,10 @@ export function RightSidebar() {
                       </p>
                     )}
                     {filteredTopics.map((t) => (
-                      <div
+                      <Link
                         key={t.id}
-                        className="rounded-lg border border-border p-3 transition-colors hover:bg-accent"
+                        to={`/community/post/${t.id}`}
+                        className="block rounded-lg border border-border p-3 transition-colors hover:bg-accent"
                       >
                         <div className="flex items-start justify-between gap-2">
                           <p className="text-sm font-medium leading-tight">
@@ -112,7 +114,7 @@ export function RightSidebar() {
                           <span>{t.votes} votos</span>
                           <span>{t.comments} comentarios</span>
                         </div>
-                      </div>
+                      </Link>
                     ))}
                   </div>
                 </ScrollArea>

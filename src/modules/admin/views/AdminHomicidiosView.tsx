@@ -6,6 +6,7 @@ import {
   useUpdateHomicidePointMutation,
   useDeleteHomicidePointMutation,
 } from '../hooks/useAdminQueries'
+import { useCurrentHomicides } from '@/common/hooks/useHomicidesQueries'
 import { HomicidiosForm } from '../components/HomicidiosForm'
 import { UltimosAgregadosList } from '../components/UltimosAgregadosList'
 import { EditPointSheet } from '../components/EditPointSheet'
@@ -18,6 +19,8 @@ const AdminMap = lazy(() =>
 
 export function AdminHomicidiosView() {
   const { data: points = [], isLoading, error, refetch } = useHomicidePointsQuery()
+  const { data: currentData } = useCurrentHomicides()
+  const incidents = currentData?.raw.incidents ?? []
 
   const createMutation = useCreateHomicidePointMutation()
   const updateMutation = useUpdateHomicidePointMutation()
@@ -118,6 +121,7 @@ export function AdminHomicidiosView() {
             >
               <AdminMap
                 points={points}
+                incidents={incidents}
                 onMapClick={handleMapClick}
                 selectedCoords={selectedCoords}
               />

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { TrendingUp, Building2, Users, Calendar, Crosshair } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -7,6 +8,22 @@ import { useShallow } from 'zustand/react/shallow'
 import { useDashboardStore } from '@/common/store/dashboardStore'
 import { useAuthStore } from '@/common/store/authStore'
 import { useCurrentHomicides, useHistoricalHomicides } from '../hooks/useHomicidesQueries'
+import {
+  SidebarStatsHeader,
+  SidebarChartCard,
+  MainTimelineChart,
+  TopDepartmentsChart,
+  AgeDistributionChart,
+  WeekdayChart,
+  WeaponTypeDonutChart,
+} from './sidebar-charts'
+import {
+  timelineData,
+  topDepartments,
+  ageDistribution,
+  weekdayData,
+  weaponTypes,
+} from '../data/sidebarCharts'
 import type { YearFilter } from '../types'
 
 const YEAR_OPTIONS: { label: string; value: YearFilter }[] = [
@@ -20,59 +37,6 @@ const STATUS_COLORS: Record<string, string> = {
   Rapiña: 'bg-orange-500/20 text-orange-400',
   'Ajuste de cuentas': 'bg-yellow-500/20 text-yellow-400',
   Femicidio: 'bg-purple-500/20 text-purple-400',
-}
-
-function TrendChart({ data }: { data: { month: string; count: number }[] }) {
-  if (data.length === 0) return null
-
-  const max = Math.max(...data.map((d) => d.count))
-  const width = 260
-  const height = 100
-  const padding = 20
-
-  const points = data
-    .map((d, i) => {
-      const x = padding + (i / (data.length - 1)) * (width - padding * 2)
-      const y = height - padding - (d.count / max) * (height - padding * 2)
-      return `${x},${y}`
-    })
-    .join(' ')
-
-  const areaPoints = `${padding},${height - padding} ${points} ${width - padding},${height - padding}`
-
-  return (
-    <svg viewBox={`0 0 ${width} ${height}`} className="w-full" role="img" aria-label="Gráfico de tendencia de casos de los últimos 6 meses">
-      <defs>
-        <linearGradient id="trendGradient" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="rgb(239 68 68)" stopOpacity={0.3} />
-          <stop offset="100%" stopColor="rgb(239 68 68)" stopOpacity={0.02} />
-        </linearGradient>
-      </defs>
-      <polygon points={areaPoints} fill="url(#trendGradient)" />
-      <polyline
-        points={points}
-        fill="none"
-        stroke="rgb(239 68 68)"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      {data.map((d, i) => {
-        const x = padding + (i / (data.length - 1)) * (width - padding * 2)
-        return (
-          <text
-            key={d.month}
-            x={x}
-            y={height - 4}
-            textAnchor="middle"
-            className="fill-muted-foreground text-[8px]"
-          >
-            {d.month}
-          </text>
-        )
-      })}
-    </svg>
-  )
 }
 
 export function LeftSidebar() {
@@ -101,19 +65,12 @@ export function LeftSidebar() {
     ? (currentQuery.data?.cases ?? [])
     : (historicalQuery.data?.cases ?? [])
 
-  const trendData = selectedYear === 'all'
-    ? (currentQuery.data?.trendData ?? [])
-    : (historicalQuery.data?.trendData ?? [])
-
-  const departmentStats = currentQuery.data?.departmentStats ?? []
-  const maxDeptCount = departmentStats[0]?.count ?? 1
-
   return (
     <div className="flex h-full flex-col gap-4 p-4">
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-lg font-bold tracking-tight">HomicidiosUY</h2>
-          <p className="text-xs text-muted-foreground">Estadísticas en tiempo real</p>
+          <p className="text-xs text-muted-foreground">Estadisticas en tiempo real</p>
         </div>
         <div className="flex items-center gap-2">
           <Button
@@ -152,7 +109,7 @@ export function LeftSidebar() {
 
       <Card>
         <CardHeader className="pb-2">
-          <CardTitle className="text-sm font-medium">Últimos Casos</CardTitle>
+          <CardTitle className="text-sm font-medium">Ultimos Casos</CardTitle>
         </CardHeader>
         <CardContent className="p-0">
           <ScrollArea className="h-48 px-4 pb-4">
@@ -195,55 +152,28 @@ export function LeftSidebar() {
         </CardContent>
       </Card>
 
-      <Card>
-        <CardHeader className="pb-2">
-          <CardTitle className="text-sm font-medium">Tendencia de Casos</CardTitle>
-        </CardHeader>
-        <CardContent>
-          {isLoading ? (
-            <div className="h-20 animate-pulse rounded bg-muted" />
-          ) : (
-            <TrendChart data={trendData} />
-          )}
-        </CardContent>
-      </Card>
+      {/* Statistics section */}
+      <SidebarStatsHeader />
 
-      <Card>
-        <CardHeader className="pb-2">
-          <CardTitle className="text-sm font-medium">Top 5 Departamentos</CardTitle>
-        </CardHeader>
-        <CardContent>
-          {isLoading ? (
-            <div className="flex flex-col gap-2">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <div key={i} className="h-8 animate-pulse rounded bg-muted" />
-              ))}
-            </div>
-          ) : departmentStats.length === 0 ? (
-            <p className="py-2 text-center text-xs text-muted-foreground">Sin datos.</p>
-          ) : (
-            <div className="flex flex-col gap-2">
-              {departmentStats.map((d, i) => (
-                <div key={d.department} className="flex items-center gap-2">
-                  <span className="w-4 text-xs text-muted-foreground">{i + 1}</span>
-                  <div className="flex-1">
-                    <div className="flex items-center justify-between text-sm">
-                      <span>{d.department}</span>
-                      <span className="font-medium">{d.count}</span>
-                    </div>
-                    <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-muted">
-                      <div
-                        className="h-full rounded-full bg-gradient-to-r from-red-500 to-orange-500"
-                        style={{ width: `${(d.count / maxDeptCount) * 100}%` }}
-                      />
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-        </CardContent>
-      </Card>
+      <SidebarChartCard icon={TrendingUp} iconColor="text-cyan-400" title="Tendencia de Casos" subtitle="Ultimos 12 meses">
+        <MainTimelineChart data={timelineData} />
+      </SidebarChartCard>
+
+      <SidebarChartCard icon={Building2} iconColor="text-orange-400" title="Top 5 Departamentos">
+        <TopDepartmentsChart data={topDepartments} />
+      </SidebarChartCard>
+
+      <SidebarChartCard icon={Users} iconColor="text-blue-400" title="Distribucion por Edad">
+        <AgeDistributionChart data={ageDistribution} />
+      </SidebarChartCard>
+
+      <SidebarChartCard icon={Calendar} iconColor="text-red-400" title="Dias de la Semana">
+        <WeekdayChart data={weekdayData} />
+      </SidebarChartCard>
+
+      <SidebarChartCard icon={Crosshair} iconColor="text-purple-400" title="Tipo de Arma">
+        <WeaponTypeDonutChart data={weaponTypes} />
+      </SidebarChartCard>
     </div>
   )
 }

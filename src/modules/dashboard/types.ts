@@ -11,6 +11,26 @@ export interface CommunityTopic {
   date: string
 }
 
+export interface CommunityReaction {
+  emoji: string
+  label: string
+  count: number
+}
+
+export interface CommunityReply {
+  id: string
+  authorName: string
+  createdAt: string
+  content: string
+  isModerator?: boolean
+}
+
+export interface CommunityPost extends CommunityTopic {
+  content: string
+  reactions: CommunityReaction[]
+  replies: CommunityReply[]
+}
+
 export type YearFilter = 'all' | '2026' | '2025'
 export type Theme = 'dark' | 'light'
 export type TopicTab = 'area' | 'justicia' | 'otros'
