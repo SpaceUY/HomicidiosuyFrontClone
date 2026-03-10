@@ -1,34 +1,32 @@
 ---
-description: Arquitectura modular y estructura de carpetas para React/TypeScript
+description: Modular architecture and folder structure for React/TypeScript
 alwaysApply: true
 ---
 
-# Arquitectura y estructura de carpetas
+# Architecture and folder structure
 
-- **Arquitectura modular**
-  - Usar una estructura por módulos/feature dentro de `src/modules`.
-  - Cada módulo puede funcionar casi como una mini‑app: `components/`, `views/`, `hooks/`, `routes/`, `store/`, `types/`, `helpers/`.
-  - Cuando un componente o helper se usa en más de un módulo, moverlo a `src/common`.
+- **Modular architecture**
+  - Use a feature/module-based structure inside `src/modules`.
+  - Each module can behave almost like a mini‑app: `components/`, `views/`, `hooks/`, `routes/`, `store/`, `types/`, `helpers/`.
+  - When a component or helper is used in more than one module, move it to `src/common`.
 
-- **Estructura base recomendada**
-  - `src/assets/` → `images/`, `styles/`, y otros estáticos compartidos.
+- **Recommended base structure**
+  - `src/assets/` → `images/`, `styles/`, and other shared static assets.
   - `src/common/`
-    - `components/` → UI reutilizable entre módulos.
-    - `views/` → vistas/páginas compartidas (si aplica).
+    - `components/` → UI reusable across modules.
+    - `views/` → shared views/pages (if applicable).
     - `hooks/`, `helpers/`, `types/`, `layouts/`, `routes/`, `store/`.
-  - `src/modules/<modulo>/`
+  - `src/modules/<module>/`
     - `components/`, `views/`, `hooks/`, `helpers/`, `types/`, `routes/`, `store/`.
-  - `src/services/` → lógica de acceso a API si no está fuertemente ligada a un módulo.
-  - `src/routes/` → configuración de rutas de alto nivel.
-  - `src/store/` → store global (Redux/Zustand) si aplica.
+  - `src/services/` → API access logic if it is not strongly tied to a single module.
+  - `src/routes/` → high-level route configuration.
+  - `src/store/` → global store (Redux/Zustand) if applicable.
 
-- **Vistas y componentes**
-  - `views/` contiene componentes de página enlazados a rutas.
-  - `components/` contiene piezas reutilizables; dividir por feature y componentes compartidos.
-  - Mantener un componente con **una sola responsabilidad** y evitar archivos > 300 líneas (extraer subcomponentes o hooks).
+- **Views and components**
+  - `views/` contains page components wired to routes.
+  - `components/` contains reusable pieces; split by feature and shared components.
+  - Keep each component with **a single responsibility** and avoid files > 300 lines (extract subcomponents or hooks).
 
 - **Assets**
-  - Colocar imágenes, fuentes y estilos globales en `src/assets/`.
-  - Evitar assets duplicados dentro de módulos si se pueden compartir desde `src/assets/` o `src/common`.---
-alwaysApply: true
----
+  - Place images, fonts and global styles in `src/assets/`.
+  - Avoid duplicated assets inside modules if they can be shared from `src/assets/` or `src/common`.

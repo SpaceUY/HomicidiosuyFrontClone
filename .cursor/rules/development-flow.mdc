@@ -1,6 +1,10 @@
 # High-Performance Development Cycle (MANDATORY)
 
+---
+globs: .cursor/plans/**/*.md
+description: High-performance development flow (plan → code → review → polish → validate)
 alwaysApply: true
+---
 
 ## Goal
 
@@ -79,11 +83,11 @@ Standardize the project workflow to maximize efficiency and quality while minimi
 
 - **Goal**: allow Claude skills to automatically find the most recent plan without having to read the contents of all files.
 - **Mandatory naming convention for plans**:
-  - Format: `NNN_<plan-slug>.plan.md`
+  - Format: `NNN_<plan-slug>.md`
   - Examples:
-    - `001_homicidios-dashboard-ui-clone.plan.md`
-    - `002_homicidios-backend-integration.plan.md`
-    - `003_homicidios-filtros-avanzados.plan.md`
+    - `001_homicidios-dashboard-ui-clone.md`
+    - `002_homicidios-backend-integration.md`
+    - `003_homicidios-filtros-avanzados.md`
   - **`NNN`**:
     - Is an incremental integer with leading zeros (`001`, `002`, `003`, …).
     - The highest number (`NNN`) always represents **the newest plan**.
@@ -97,4 +101,4 @@ Standardize the project workflow to maximize efficiency and quality while minimi
     - Filter those matching `^\d+_.*\.plan\.md$`.
     - Sort by the numeric prefix `NNN` and select the highest as the **current plan**.
     - Execute Phase 2 (Implementation) with a standard instruction, for example:  
-      _"Implement what is defined in `.cursor/plans/NNN_<slug>.plan.md` following the flow in `development-flow.mdc` (Phases 2–5)"_.
+      _"Implement what is defined in `.cursor/plans/NNN_<slug>.md` following the flow in `development-flow.mdc` (Phases 2–5)"_.

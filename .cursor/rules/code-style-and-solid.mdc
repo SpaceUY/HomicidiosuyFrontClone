@@ -1,43 +1,43 @@
 ---
-description: Estilo de código, SOLID, Clean Code y buenas prácticas generales
+description: Code style, SOLID, Clean Code and general best practices
 globs: src/**/*.{ts,tsx}
 alwaysApply: false
 ---
 
-# Estilo de código, SOLID y Clean Code
+# Code style, SOLID and Clean Code
 
-- **Principios generales**
-  - Aplicar **SRP**: cada componente/hook/función debe tener una responsabilidad clara.
-  - Evitar mezclar lógica de negocio, manipulación de UI y side effects en la misma función.
-  - Preferir componentes funcionales con hooks en lugar de clases.
+- **General principles**
+  - Apply **SRP**: each component/hook/function must have a clear responsibility.
+  - Avoid mixing business logic, UI manipulation and side effects in the same function.
+  - Prefer functional components with hooks instead of classes.
 
-- **Nombres descriptivos**
-  - Usar nombres de variables y funciones claros: `isLoading`, `userList`, `handleSubmit`, `modalRef`, etc.
-  - Evitar abreviaturas crípticas y nombres genéricos como `data`, `info`, `handle`.
+- **Descriptive names**
+  - Use clear variable and function names: `isLoading`, `userList`, `handleSubmit`, `modalRef`, etc.
+  - Avoid cryptic abbreviations and generic names like `data`, `info`, `handle`.
 
-- **Estado y actualizaciones**
-  - Cuando el nuevo estado dependa del anterior, usar la forma `setState(prev => ...)`.
-  - No mutar el estado directamente; siempre crear nuevas referencias.
+- **State and updates**
+  - When the new state depends on the previous one, use the form `setState(prev => ...)`.
+  - Do not mutate state directly; always create new references.
 
 - **DRY (Don't Repeat Yourself)**
-  - Si detectas lógica repetida entre componentes:
-    - Extraer a **custom hook** (`useXyz`), componente reutilizable o util.
-  - No duplicar código de fetching, parseo o validación; centralizarlo en helpers/hook compartidos.
+  - If you detect repeated logic across components:
+    - Extract to a **custom hook** (`useXyz`), reusable component or util.
+  - Do not duplicate fetching, parsing or validation code; centralize it in shared helpers/hooks.
 
-- **Composición de componentes**
-  - Preferir composición sobre prop drilling:
-    - Un contenedor (p.ej. `UserProfile`) debe recibir `children` siempre que sea posible.
-  - No acoplar botones u otros elementos genéricos dentro de componentes muy específicos si pueden ser reutilizados externamente.
+- **Component composition**
+  - Prefer composition over prop drilling:
+    - A container (e.g. `UserProfile`) should receive `children` whenever possible.
+  - Do not tightly couple generic elements like buttons inside very specific components if they could be reused externally.
 
-- **Documentación ligera**
-  - Usar comentarios JSDoc/TS para componentes complejos o reutilizables (descripción, props, ejemplo).
-  - Evitar comentarios obvios que solo repitan lo que ya se lee en el código.
+- **Lightweight documentation**
+  - Use JSDoc/TS comments for complex or reusable components (description, props, example).
+  - Avoid obvious comments that only repeat what is already clear in the code.
 
-- **Estándares Clean Code**
-  - **Funciones pequeñas**: una función hace una sola cosa; si supera ~20–30 líneas, considerar extraer lógica a subfunciones o hooks.
-  - **Pocos argumentos**: preferir 0–2 parámetros; si son más, agrupar en un objeto de opciones o dividir responsabilidades.
-  - **Sin efectos secundarios ocultos**: las funciones no deben modificar estado externo ni causar side effects no declarados en su nombre/contrato.
-  - **Evitar números y cadenas mágicas**: usar constantes con nombre (`MAX_ITEMS`, `STATUS_PENDING`) en lugar de literales dispersos.
-  - **Poca anidación**: limitar niveles de `if`/`for` anidados; usar early returns y extraer bloques a funciones con nombre claro.
-  - **Código autodocumentado**: preferir nombres y estructura que expliquen la intención; si hace falta un comentario largo, valorar refactorizar.
-  - **Consistencia**: mismo estilo de nombres, orden de props y estructura en archivos similares dentro del proyecto.
+- **Clean Code standards**
+  - **Small functions**: a function should do one thing; if it exceeds ~20–30 lines, consider extracting logic into subfunctions or hooks.
+  - **Few arguments**: prefer 0–2 parameters; if more are needed, group them into an options object or split responsibilities.
+  - **No hidden side effects**: functions should not modify external state or cause side effects that are not reflected in their name/contract.
+  - **Avoid magic numbers and strings**: use named constants (`MAX_ITEMS`, `STATUS_PENDING`) instead of scattered literals.
+  - **Low nesting**: limit nested `if`/`for` levels; use early returns and extract blocks into clearly named functions.
+  - **Self-documenting code**: prefer names and structure that explain intent; if a long comment is needed, consider refactoring instead.
+  - **Consistency**: same naming style, prop order and file structure across similar files in the project.

@@ -1,40 +1,40 @@
 ---
-description: Estándares de data fetching, React Query/RTK Query y Axios
+description: Standards for data fetching, React Query/RTK Query and Axios
 globs: src/**/*.{ts,tsx}
 alwaysApply: false
 ---
 
-# Data fetching y manejo de API
+# Data fetching and API handling
 
-- **Librerías preferidas**
-  - Usar **React Query (@tanstack/react-query)** como solución principal de fetching/caching.
-  - Usar **RTK Query** solo cuando ya se use Redux Toolkit y tenga sentido centralizar server state ahí.
-  - Usar **Axios** como cliente HTTP por defecto (con interceptores) y `fetch` solo para casos muy simples.
+- **Preferred libraries**
+  - Use **React Query (@tanstack/react-query)** as the main solution for fetching/caching.
+  - Use **RTK Query** only when Redux Toolkit is already in use and it makes sense to centralize server state there.
+  - Use **Axios** as the default HTTP client (with interceptors) and `fetch` only for very simple cases.
 
 - **React Query**
-  - Definir un `QueryClient` global con `staleTime` razonable (p.ej. 5 minutos).
-  - Usar `queryKey` descriptivos y consistentes.
-  - Usar `useQuery` para GET y `useMutation` para operaciones de escritura.
-  - Invalidation vía `queryClient.invalidateQueries` luego de mutaciones relevantes.
-  - Cuando tenga sentido, aplicar **optimistic updates** y rollback en `onError`.
+  - Define a global `QueryClient` with a reasonable `staleTime` (e.g. 5 minutes).
+  - Use descriptive and consistent `queryKey`s.
+  - Use `useQuery` for GET and `useMutation` for write operations.
+  - Invalidate via `queryClient.invalidateQueries` after relevant mutations.
+  - When it makes sense, apply **optimistic updates** and rollback in `onError`.
 
 - **RTK Query**
-  - Solo usar dentro del ecosistema Redux Toolkit.
-  - Definir `tagTypes` y usar `providesTags`/`invalidatesTags` para invalidación automática.
-  - Mantener la configuración de `createApi` en un lugar centralizado.
+  - Use only within the Redux Toolkit ecosystem.
+  - Define `tagTypes` and use `providesTags`/`invalidatesTags` for automatic invalidation.
+  - Keep `createApi` configuration in a centralized place.
 
 - **Axios**
-  - Crear un **instancia única** (`api`) con `baseURL` desde `import.meta.env`/env vars.
-  - Configurar interceptor de request para añadir tokens (`Authorization: Bearer ...`).
-  - Configurar interceptor de response para manejar 401/403 globalmente (redirección a `/login`, mensajes de acceso denegado, etc.).
-  - No duplicar configuración de Axios en cada archivo; reutilizar la instancia.
+  - Create a **single instance** (`api`) with `baseURL` from `import.meta.env`/env vars.
+  - Configure a request interceptor to add tokens (`Authorization: Bearer ...`).
+  - Configure a response interceptor to handle 401/403 globally (redirect to `/login`, access denied messages, etc.).
+  - Do not duplicate Axios configuration in every file; reuse the instance.
 
-- **Criterios de elección**
-  - **React Query** → muchas lecturas GET, cache, revalidación automática.
-  - **RTK Query** → proyecto con Redux y necesidad de integrar server state en el store.
-  - **Fetch nativo** → micro‑casos donde no se quiera añadir dependencia extra.
-  - **Axios** → manejo robusto de errores, interceptores y JSON por defecto.
+- **Choice criteria**
+  - **React Query** → many GET reads, cache, automatic revalidation.
+  - **RTK Query** → project with Redux and a need to integrate server state into the store.
+  - **Native fetch** → micro-cases where you do not want to add an extra dependency.
+  - **Axios** → robust error handling, interceptors and JSON by default.
 
-- **Errores y estados**
-  - Siempre manejar explícitamente `isLoading`, `isError` y vacíos (empty states).
-  - Evitar lógica compleja en JSX: extraer a helpers o hooks.
+- **Errors and states**
+  - Always handle `isLoading`, `isError` and empty states explicitly.
+  - Avoid complex logic directly in JSX: extract to helpers or hooks.
